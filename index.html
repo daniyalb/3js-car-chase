@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three.js Car Animation</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #111; }
+    #speed {
+      position: fixed; right: 16px; bottom: 12px; color: #fff; font: bold 28px sans-serif;
+      text-shadow: 0 1px 4px #000; pointer-events: none;
+    }
+    #info {
+      position: fixed; left: 14px; top: 12px; color: #fff; font: 600 16px sans-serif;
+      text-shadow: 0 1px 4px #000; pointer-events: none;
+    }
+    #wanted {
+      position: fixed; right: 16px; top: 12px; text-align: right; pointer-events: none;
+      text-shadow: 0 1px 4px #000; font: bold 34px sans-serif; letter-spacing: 2px;
+    }
+    #wanted .star { color: rgba(255,255,255,.28); }
+    #wanted .star.on { color: #ffd23f; }
+    #wanted.evading .star.on { animation: blink .5s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    #wanted .bar {
+      width: 150px; height: 8px; margin: 4px 0 0 auto; background: rgba(0,0,0,.5);
+      border-radius: 4px; overflow: hidden; display: none;
+    }
+    #wanted .bar i { display: block; height: 100%; width: 0; }
+    #wanted .bar.show { display: block; }
+    #damage i { background: #e23b3b; }
+    #evade i { background: #4aa3ff; }
+    #wanted .label { font: 600 11px sans-serif; opacity: .8; letter-spacing: 1px; }
+    #flash {
+      position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s;
+      box-shadow: inset 0 0 120px 30px rgba(226,59,59,.75);
+    }
+    #flash.on { opacity: 1; transition: none; }
+    #busted {
+      position: fixed; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column;
+      background: rgba(0,0,20,.55); color: #fff; text-shadow: 0 2px 8px #000; pointer-events: none;
+    }
+    #busted.show { display: flex; }
+    #busted h1 { margin: 0; font: 900 96px sans-serif; color: #ff4d4d; letter-spacing: 6px; }
+    #busted p { font: 600 20px sans-serif; margin-top: 8px; }
+    #hint {
+      position: fixed; left: 12px; bottom: 10px; color: #fff; font: 13px sans-serif;
+      opacity: .7; pointer-events: none;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="info"></div>
+  <div id="wanted">
+    <div id="stars"></div>
+    <div class="label" id="damageLabel"></div>
+    <div class="bar" id="damage"><i></i></div>
+    <div class="bar" id="evade"><i></i></div>
+  </div>
+  <div id="flash"></div>
+  <div id="busted"><h1>BUSTED</h1><p>Press R to try again</p></div>
+  <div id="speed">0 km/h</div>
+  <div id="hint">W/↑ accelerate · S/↓ brake/reverse · A/D or ←/→ steer · Space handbrake · R respawn on road / restart after bust · N new world · T day/night · Middle mouse drag: orbit camera</div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
